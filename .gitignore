@@ -1,15 +1,9 @@
-# =========================
-# Ambientes e Segredos
-# =========================
 .env
 .env.*
 !.env.example
 *.pem
 secrets.json
 
-# =========================
-# Python & FastAPI (Backend)
-# =========================
 __pycache__/
 *.py[cod]
 *$py.class
@@ -20,28 +14,19 @@ env/
 .env_python/
 pip-log.txt
 
-# =========================
-# Jupyter & Data Science (Laboratório)
-# =========================
+
 .ipynb_checkpoints/
 profile_default/
 ipython_config.py
 
-# Arquivos de Dados e Modelos Pesados
-# (Evita subir os datasets CSV originais e modelos muito grandes para o GitHub)
+
 *.csv
 *.tsv
 *.dat
 *.hdf5
 *.h5
 *.parquet
-# Descomente as linhas abaixo se o seu modelo final (.pkl) for muito grande para o GitHub (> 100MB)
-# *.pkl
-# *.joblib
 
-# =========================
-# Angular & Node.js (Frontend)
-# =========================
 /frontend_angular/node_modules/
 /frontend_angular/dist/
 /frontend_angular/.angular/
@@ -51,9 +36,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# =========================
-# Sistema Operacional e IDEs
-# =========================
 .DS_Store
 Thumbs.db
 .vscode/

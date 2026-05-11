@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: churnvision_db
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: rootpassword
+      POSTGRES_DB: churnvision
+    ports:
+      - "5432:5432"
+    volumes:
+      # Mount the database folder so that Init.sql and Seed.sql execute automatically on first run
+      - ./database:/docker-entrypoint-initdb.d
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: churnvision_backend
+    environment:
+      - DATABASE_URL=postgresql://root:rootpassword@db:5432/churnvision
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    volumes:
+      # Mount for hot-reload in development
+      - ./backend:/app
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: churnvision_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
