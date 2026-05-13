@@ -36,6 +36,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+/database/*.xls
+/database/*.xlsx
+
 .DS_Store
 Thumbs.db
 .vscode/
