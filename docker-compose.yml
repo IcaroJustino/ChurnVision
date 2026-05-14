@@ -23,6 +23,11 @@ services:
     container_name: churnvision_backend
     environment:
       - DATABASE_URL=postgresql://root:rootpassword@db:5432/churnvision
+      - API_KEY=${API_KEY:-changeme-generate-a-secure-key}
+      - RATE_LIMIT_REQUESTS=100
+      - RATE_LIMIT_WINDOW_SECONDS=60
+      - CACHE_TTL_SECONDS=300
+      - CACHE_MAX_SIZE=512
     ports:
       - "8000:8000"
     depends_on:
